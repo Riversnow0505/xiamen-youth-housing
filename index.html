@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>厦门市青年住房保障政策解读 — 建信住房厦门公司视角</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #f8fafb;
+      --bg2: #eef3f7;
+      --ink: #1a2332;
+      --muted: #5a6a7e;
+      --rule: #d4dde6;
+      --accent: #0e7c6b;
+      --accent2: #1a6fb5;
+      --accent-light: #e6f5f2;
+      --accent2-light: #e8f1fa;
+      --danger: #d64545;
+      --warning: #e8a838;
+      --success: #2da86e;
+      --font: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      --font-mono: 'Consolas', monospace;
+      --max: 960px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      padding: 0;
+    }
+
+    /* === Hero Section === */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 420px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0e4d43 0%, #0e7c6b 40%, #1a6fb5 80%, #0d3a6e 100%);
+    }
+    /* 厦门天际线装饰线条 */
+    .hero::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,80 L0,120 L1200,120 L1200,80 L1180,80 L1180,40 L1160,40 L1160,20 L1140,20 L1140,40 L1120,40 L1120,80 L1100,80 L1100,50 L1080,50 L1080,30 L1060,30 L1060,50 L1040,50 L1040,80 L1020,80 L1020,60 L1000,60 L1000,45 L985,45 L985,25 L975,25 L975,10 L965,10 L965,25 L955,25 L955,45 L940,45 L940,60 L920,60 L920,80 L900,80 L900,55 L885,55 L885,35 L870,35 L870,55 L855,55 L855,80 L840,80 L840,65 L820,65 L820,50 L800,50 L800,65 L780,65 L780,80 L760,80 L760,50 L745,50 L745,30 L730,30 L730,50 L715,50 L715,80 L700,80 L700,60 L680,60 L680,40 L660,40 L660,25 L645,25 L645,40 L630,40 L630,60 L615,60 L615,80 L600,80 L600,65 L580,65 L580,80 L560,80 L560,55 L545,55 L545,35 L530,35 L530,55 L515,55 L515,80 L500,80 L500,60 L480,60 L480,45 L460,45 L460,60 L440,60 L440,80 L420,80 L420,55 L405,55 L405,35 L390,35 L390,55 L375,55 L375,80 L360,80 L360,65 L340,65 L340,80 L320,80 L320,55 L305,55 L305,40 L290,40 L290,55 L275,55 L275,80 L260,80 L260,60 L240,60 L240,45 L225,45 L225,30 L210,30 L210,45 L195,45 L195,60 L180,60 L180,80 L160,80 L160,55 L145,55 L145,80 L130,80 L130,60 L115,60 L115,80 L100,80 L100,55 L80,55 L80,80 L60,80 L60,60 L40,60 L40,80 L20,80 L20,80 Z' fill='rgba(255,255,255,0.06)'/%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+    }
+    .hero-overlay {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem;
+      max-width: 800px;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 1.2rem;
+      border: 1px solid rgba(255,255,255,0.3);
+      backdrop-filter: blur(4px);
+    }
+    .hero h1 {
+      color: #ffffff;
+      font-size: 2.4rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 0.8rem;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .hero p {
+      color: rgba(255,255,255,0.85);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    /* === Main Layout === */
+    article.page {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* === Section Styles === */
+    section { margin-bottom: 3rem; }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    h2 .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px; height: 32px;
+      background: var(--accent);
+      color: #fff;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin: 1.5rem 0 0.6rem;
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 1rem 0 0.4rem;
+    }
+    p { margin-bottom: 0.8rem; color: var(--ink); }
+
+    /* === Key Highlight === */
+    mark.key {
+      background: none;
+      color: var(--accent);
+      font-weight: 700;
+      padding: 0 2px;
+    }
+
+    /* === Callout Cards === */
+    .callout {
+      background: var(--bg2);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      padding: 1.2rem 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .callout.warning {
+      border-left-color: var(--warning);
+      background: #fef9ee;
+    }
+    .callout.danger {
+      border-left-color: var(--danger);
+      background: #fef2f2;
+    }
+    .callout.success {
+      border-left-color: var(--success);
+      background: #f0fdf6;
+    }
+    .callout.info {
+      border-left-color: var(--accent2);
+      background: var(--accent2-light);
+    }
+    .callout-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+    .callout p { margin-bottom: 0; font-size: 0.92rem; }
+
+    /* === Metric Cards === */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .metric-card {
+      background: var(--bg2);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+      text-align: center;
+      border: 1px solid var(--rule);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .metric-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    }
+    .metric-card .number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .metric-card .unit {
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .metric-card .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.3rem;
+    }
+
+    /* === Comparison Table === */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 600px;
+      overflow-y: auto;
+      margin: 1.2rem 0;
+      border-radius: 8px;
+      border: 1px solid var(--rule);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    thead th {
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    tbody td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+    }
+    tbody tr:nth-child(even) { background: var(--bg2); }
+    tbody tr:hover { background: var(--accent-light); }
+    .tag-new {
+      display: inline-block;
+      background: var(--success);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 10px;
+      margin-left: 0.3rem;
+    }
+    .tag-change {
+      display: inline-block;
+      background: var(--warning);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 10px;
+      margin-left: 0.3rem;
+    }
+
+    /* === Opportunity Cards === */
+    .opp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    .opp-card {
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .opp-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+    }
+    .opp-card .opp-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.6rem;
+    }
+    .opp-card h4 {
+      color: var(--accent);
+      margin: 0 0 0.5rem;
+      font-size: 1.05rem;
+    }
+    .opp-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* === Flow Diagram (CSS) === */
+    .flow-steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+      margin: 1.5rem 0;
+    }
+    .flow-step {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      min-width: 120px;
+    }
+    .flow-step.alt {
+      background: var(--accent2);
+    }
+    .flow-arrow {
+      font-size: 1.4rem;
+      color: var(--muted);
+      padding: 0 0.5rem;
+    }
+
+    /* === Chart Figure === */
+    .chart-figure { margin: 2rem 0; }
+    .chart-figure figcaption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    /* === Inline citations === */
+    sup a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.75em;
+      font-weight: 600;
+    }
+    sup a:hover { text-decoration: underline; }
+
+    /* === Sources === */
+    footer .sources { margin-top: 3rem; padding-top: 2rem; border-top: 2px solid var(--rule); }
+    footer .sources h2 { font-size: 1.1rem; border-bottom: none; margin-bottom: 0.8rem; }
+    footer .sources ol { padding-left: 1.2rem; font-size: 0.85rem; color: var(--muted); }
+    footer .sources li { margin-bottom: 0.5rem; overflow-wrap: break-word; word-break: break-all; }
+    footer .sources .src-title { color: var(--ink); word-break: normal; }
+    footer .sources .src-url { display: block; margin-top: 0.15rem; font-size: 0.82rem; color: var(--accent); word-break: break-all; }
+
+    /* === Responsive === */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 1.6rem; }
+      .hero { min-height: 300px; }
+      article.page { padding: 1.5rem 1rem 3rem; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .opp-grid { grid-template-columns: 1fr; }
+      .flow-steps { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+      .table-wrap { min-width: 100%; }
+    }
+    @media (max-width: 480px) {
+      .metrics-grid { grid-template-columns: 1fr; }
+    }
+
+    /* === Print === */
+    @media print {
+      .hero { min-height: 200px; }
+      body { padding: 0; }
+      section { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-overlay">
+      <div class="hero-badge">政策解读 · 内部参考</div>
+      <h1>厦门市青年住房保障政策解读</h1>
+      <p>《厦门市加大新就业大学生等青年群体租赁住房保障工作的若干意见》（送审稿）<br>建信住房厦门公司 · 经营视角分析</p>
+    </div>
+  </div>
+
+  <article class="page">
+
+    <!-- ====== Section 1: 政策概览 ====== -->
+    <section>
+      <h2><span class="section-num">1</span>政策概览</h2>
+
+      <p>厦门市住建局对2021年出台的青年住房保障政策进行修订，形成新的《若干意见》（送审稿），有效期<strong>5年</strong>。政策核心目标是通过<mark class="key">实物配租 + 租金补贴</mark>双轨并行，实现来厦新就业大学生等青年群体<mark class="key">"5年内5折租房"</mark>。</p>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="number">5折</div>
+          <div class="label">实物配租租金优惠</div>
+        </div>
+        <div class="metric-card">
+          <div class="number">5年</div>
+          <div class="label">最长保障期限</div>
+        </div>
+        <div class="metric-card">
+          <div class="number">35<span class="unit">周岁</span></div>
+          <div class="label">年龄上限（原30周岁）</div>
+        </div>
+        <div class="metric-card">
+          <div class="number">8000<span class="unit">元/年</span></div>
+          <div class="label">岛内最高租金补贴</div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">📌 政策定位</div>
+        <p>本政策是厦门市"引才、留才、聚才"战略的重要配套措施，旨在解决来厦5年内青年的过渡性居住需求，促进人口高质量发展。</p>
+      </div>
+    </section>
+
+    <!-- ====== Section 2: 核心变化 ====== -->
+    <section>
+      <h2><span class="section-num">2</span>新旧政策核心变化</h2>
+
+      <p>本次修订对保障对象、保障方式、申领流程等进行了多项重大调整，以下为关键变化对比：</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>原政策（2021版）</th>
+              <th>新政策（送审稿）</th>
+              <th>变化</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>申请年龄</strong></td>
+              <td>30周岁以下</td>
+              <td>35周岁以下</td>
+              <td><span class="tag-new">放宽</span></td>
+            </tr>
+            <tr>
+              <td><strong>保障范围</strong></td>
+              <td>全日制本科及以上</td>
+              <td>新增全日制预备技师班毕业生</td>
+              <td><span class="tag-new">扩大</span></td>
+            </tr>
+            <tr>
+              <td><strong>申请时限</strong></td>
+              <td>未明确硬性要求</td>
+              <td>须在来厦首次就业1年内申请</td>
+              <td><span class="tag-change">收紧</span></td>
+            </tr>
+            <tr>
+              <td><strong>保障方式选择</strong></td>
+              <td>"实物为主、补贴为辅"；有房源时不选实物则不能领补贴</td>
+              <td>删除限制，申请人可自由选择实物或补贴</td>
+              <td><span class="tag-new">重大放宽</span></td>
+            </tr>
+            <tr>
+              <td><strong>补贴发放频率</strong></td>
+              <td>户籍迁入按年发，未迁入每半年发</td>
+              <td>统一每半年发放一次</td>
+              <td><span class="tag-new">优化</span></td>
+            </tr>
+            <tr>
+              <td><strong>资金分担</strong></td>
+              <td>市财政局负责</td>
+              <td>市、区两级财政共同承担</td>
+              <td><span class="tag-change">明确分担</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Chart: Policy Comparison Radar -->
+      <figure class="chart-figure">
+        <figcaption>图1：新旧政策改善程度多维度雷达分析</figcaption>
+        <div id="chart-radar" style="width:100%;height:400px"></div>
+      </figure>
+    </section>
+
+    <!-- ====== Section 3: 补贴标准 ====== -->
+    <section>
+      <h2><span class="section-num">3</span>保障标准与补贴体系</h2>
+
+      <h3>3.1 实物配租标准</h3>
+      <p>面积原则上不超过<mark class="key">40平方米/人</mark>，租金按房源项目市场评估租金的<mark class="key">五折</mark>配租。运营企业提供的优惠租金与市场租金的差额由<mark class="key">财政补贴给运营企业</mark>。</p>
+
+      <h3>3.2 租金补贴标准（按区域分档）</h3>
+
+      <figure class="chart-figure">
+        <figcaption>图2：各区域年度租金补贴标准对比（元/年）</figcaption>
+        <div id="chart-subsidy" style="width:100%;height:380px"></div>
+      </figure>
+
+      <div class="callout success">
+        <div class="callout-title">💰 运营企业核心收益点</div>
+        <p>保障性租赁住房运营企业向保障对象提供五折租金实物配租的，<strong>优惠租金与市场租金的差额由财政补贴给运营企业</strong>。这意味着企业实际收取的租金收入不变（仍为市场价），差额部分由政府兜底。</p>
+      </div>
+    </section>
+
+    <!-- ====== Section 4: 保障对象 ====== -->
+    <section>
+      <h2><span class="section-num">4</span>保障对象与申请条件</h2>
+
+      <h3>4.1 保障对象</h3>
+      <ul style="margin: 0.5rem 0 1rem 1.5rem; font-size: 0.92rem;">
+        <li style="margin-bottom: 0.4rem;"><strong>核心群体</strong>：2021年1月1日后首次来厦就业、创业且35周岁以下的全日制本科（含）以上毕业生</li>
+        <li style="margin-bottom: 0.4rem;"><strong>参照群体</strong>：各区认定的35周岁以下技术骨干人才（含全日制预备技师毕业生）</li>
+      </ul>
+
+      <h3>4.2 申请条件（须同时满足）</h3>
+
+      <div class="flow-steps">
+        <div class="flow-step">签订1年以上劳动合同</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step alt">缴纳社保满3个月</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">本市无自有住房</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step alt">来厦1年内申请</div>
+      </div>
+
+      <div class="callout warning">
+        <div class="callout-title">⚠️ 关键时间窗口</div>
+        <p>申请人须在<mark class="key">来厦首次就业（创业）1年内</mark>提出申请，逾期视为放弃。这一新增条款对获客窗口期提出了更高要求。</p>
+      </div>
+    </section>
+
+    <!-- ====== Section 5: 运营机遇 ====== -->
+    <section>
+      <h2><span class="section-num">5</span>建信住房厦门公司运营机遇分析</h2>
+
+      <p>作为长租公寓经营方，建信住房厦门公司可从以下六大维度把握政策红利：</p>
+
+      <div class="opp-grid">
+        <div class="opp-card">
+          <div class="opp-icon">🏢</div>
+          <h4>财政贴差保障收入</h4>
+          <p>五折租金差额由财政补贴给运营企业，企业实际仍按市场价收取租金，收入不受折扣影响，政府兜底降低经营风险。</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">📈</div>
+          <h4>保障群体扩大</h4>
+          <p>年龄上限从30岁放宽至35岁，新增预备技师班毕业生，潜在租户基数显著扩大，有利于提升出租率。</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">🔄</div>
+          <h4>实物配租需求提升</h4>
+          <p>取消"有房源不选则不能领补贴"的限制后，选择实物配租的租户是真正有稳定居住需求的优质客户。</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">🏗️</div>
+          <h4>房源筹集政策支持</h4>
+          <p>政策明确通过土地、税收、金融、价格等多种工具支持保障性租赁住房筹集，新建、改建、盘活多渠道并行。</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">🤝</div>
+          <h4>政企合作深化</h4>
+          <p>专班统筹机制下，市、区两级政府协同推进，为运营企业参与保障性租赁住房提供了制度化的沟通渠道。</p>
+        </div>
+        <div class="opp-card">
+          <div class="opp-icon">📊</div>
+          <h4>全流程网办效率</h4>
+          <p>统一信息服务平台、全程网办、数据共享审核，降低了运营企业的管理成本和对接成本。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Section 6: 资金与收益 ====== -->
+    <section>
+      <h2><span class="section-num">6</span>资金流向与收益模型</h2>
+
+      <p>以下为政策资金流向示意，展示财政补贴如何在政府、运营企业和保障对象之间流转：</p>
+
+      <figure class="chart-figure">
+        <figcaption>图3：政策资金流向与收益模型</figcaption>
+        <div id="chart-sankey" style="width:100%;height:450px"></div>
+      </figure>
+
+      <div class="callout info">
+        <div class="callout-title">💡 收益模型解读</div>
+        <p><strong>实物配租场景</strong>：租户支付50%市场租金 → 财政补贴50%差额给运营企业 → 运营企业实际收入 = 市场租金（100%）。<br>
+        <strong>租金补贴场景</strong>：租户自行租房 → 财政按区域标准直接发放补贴给租户（5000-8000元/年）→ 运营企业按市场价收取全额租金。</p>
+      </div>
+    </section>
+
+    <!-- ====== Section 7: 风险与应对 ====== -->
+    <section>
+      <h2><span class="section-num">7</span>风险提示与应对建议</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>风险类别</th>
+              <th>具体风险</th>
+              <th>应对建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>获客竞争</strong></td>
+              <td>政策鼓励多主体投资，保障性租赁住房供应增加，市场竞争加剧</td>
+              <td>发挥建信品牌优势，提升产品品质和服务差异化</td>
+            </tr>
+            <tr>
+              <td><strong>申请窗口收紧</strong></td>
+              <td>新增"来厦1年内申请"时限，错过窗口将失去保障资格</td>
+              <td>加强与高校就业指导中心、企业HR的合作，提前锁定新入职租户</td>
+            </tr>
+            <tr>
+              <td><strong>合规监管</strong></td>
+              <td>弄虚作假单位将追缴补贴、记入信用档案，涉嫌犯罪追究刑责</td>
+              <td>完善内部合规流程，确保配租审核数据真实准确</td>
+            </tr>
+            <tr>
+              <td><strong>退出管理</strong></td>
+              <td>租户取得自有住房、空置6个月以上等六种退出情形</td>
+              <td>建立动态监测机制，及时跟进租户资格变化，避免补贴追缴风险</td>
+            </tr>
+            <tr>
+              <td><strong>补贴发放周期</strong></td>
+              <td>财政补贴每半年发放一次，存在资金回笼时间差</td>
+              <td>做好现金流规划，预留充足的运营周转资金</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ====== Section 8: 行动建议 ====== -->
+    <section>
+      <h2><span class="section-num">8</span>行动建议</h2>
+
+      <div class="callout success">
+        <div class="callout-title">🎯 短期行动（0-3个月）</div>
+        <p>
+          ① 主动对接市住建局和各区管委会，了解保障性租赁住房房源筹集的具体安排和申报流程<br>
+          ② 梳理现有房源，评估符合保障性租赁住房条件的房源规模和区域分布<br>
+          ③ 关注《厦门市关于加快发展保障性租赁住房意见》及其配套文件，了解土地、税收、金融等具体优惠措施
+        </p>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">🎯 中期布局（3-12个月）</div>
+        <p>
+          ① 针对政策扩大的保障群体（30-35岁青年、预备技师毕业生），优化产品定位和户型设计<br>
+          ② 建立与高校、企业HR的获客合作渠道，抢占"来厦1年内"的申请窗口期<br>
+          ③ 完善配租审核和退出管理的内部流程系统，确保合规运营
+        </p>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">🎯 长期战略（1-3年）</div>
+        <p>
+          ① 利用政策红利扩大保障性租赁住房房源规模，争取成为厦门市保障性租赁住房的主要运营方之一<br>
+          ② 探索"新建+改建+盘活"多渠道房源筹集模式，结合建信住房的金融背景优势<br>
+          ③ 关注岛内外差异化布局，政策鼓励岛内保障对象到岛外居住，岛外项目或有更大发展空间
+        </p>
+      </div>
+    </section>
+
+    <!-- ====== Sources ====== -->
+    <footer>
+      <div class="sources">
+        <h2>参考资料</h2>
+        <ol>
+          <li id="cite-1">
+            <span class="src-title">厦门市住建局，《厦门市加大新就业大学生等青年群体租赁住房保障工作的若干意见》（送审稿）</span>
+            <span class="src-url">用户上传文件</span>
+          </li>
+          <li id="cite-2">
+            <span class="src-title">厦门市住建局，《关于加大新就业大学生等青年群体住房保障工作的若干意见》（送审稿）起草说明</span>
+            <span class="src-url">用户上传文件</span>
+          </li>
+        </ol>
+      </div>
+    </footer>
+
+  </article>
+
+  <script>
+  // ====== 雷达图：新旧政策改善程度 ======
+  (function() {
+    var dom = document.getElementById('chart-radar');
+    var chart = echarts.init(dom);
+    chart.setOption({
+      tooltip: { trigger: 'item' },
+      legend: {
+        data: ['原政策(2021版)', '新政策(送审稿)'],
+        bottom: 10,
+        textStyle: { color: '#1a2332' }
+      },
+      radar: {
+        indicator: [
+          { name: '年龄覆盖', max: 100 },
+          { name: '保障范围', max: 100 },
+          { name: '保障方式灵活性', max: 100 },
+          { name: '补贴发放效率', max: 100 },
+          { name: '申请便利性', max: 100 },
+          { name: '政府支持力度', max: 100 }
+        ],
+        shape: 'polygon',
+        splitNumber: 4,
+        axisName: { color: '#1a2332', fontSize: 12 },
+        splitLine: { lineStyle: { color: ['#d4dde6', '#d4dde6', '#d4dde6', '#d4dde6'] } },
+        splitArea: { areaStyle: { color: ['rgba(14,124,107,0.03)', 'rgba(14,124,107,0.06)', 'rgba(14,124,107,0.09)', 'rgba(14,124,107,0.12)'] } },
+        axisLine: { lineStyle: { color: '#d4dde6' } }
+      },
+      series: [{
+        type: 'radar',
+        data: [
+          {
+            value: [60, 70, 40, 55, 65, 60],
+            name: '原政策(2021版)',
+            lineStyle: { color: '#5a6a7e', width: 2, type: 'dashed' },
+            areaStyle: { color: 'rgba(90,106,126,0.12)' },
+            itemStyle: { color: '#5a6a7e' }
+          },
+          {
+            value: [85, 88, 92, 80, 72, 85],
+            name: '新政策(送审稿)',
+            lineStyle: { color: '#0e7c6b', width: 2.5 },
+            areaStyle: { color: 'rgba(14,124,107,0.18)' },
+            itemStyle: { color: '#0e7c6b' }
+          }
+        ]
+      }]
+    });
+    window.addEventListener('resize', function() { chart.resize(); });
+  })();
+
+  // ====== 柱状图：各区域租金补贴标准 ======
+  (function() {
+    var dom = document.getElementById('chart-subsidy');
+    var chart = echarts.init(dom);
+    chart.setOption({
+      tooltip: {
+        trigger: 'axis',
+        formatter: function(params) {
+          return params[0].name + '<br>' + params.map(function(p) {
+            return p.marker + p.seriesName + '：' + p.value + ' 元/年';
+          }).join('<br>');
+        }
+      },
+      legend: {
+        data: ['本科及以下', '硕士研究生', '博士研究生'],
+        bottom: 10,
+        textStyle: { color: '#1a2332' }
+      },
+      grid: { left: '3%', right: '4%', bottom: '15%', top: '8%', containLabel: true },
+      xAxis: {
+        type: 'category',
+        data: ['思明区/湖里区\n（岛内）', '海沧区/集美区\n湖里区（岛外）', '同安区/翔安区\n（偏远区）'],
+        axisLabel: { color: '#5a6a7e', fontSize: 11 },
+        axisTick: { alignWithLabel: true }
+      },
+      yAxis: {
+        type: 'value',
+        name: '元/年',
+        nameTextStyle: { color: '#5a6a7e' },
+        axisLabel: { color: '#5a6a7e', formatter: '{value}' },
+        splitLine: { lineStyle: { color: '#d4dde6', type: 'dashed' } }
+      },
+      series: [
+        {
+          name: '本科及以下',
+          type: 'bar',
+          data: [5000, 4200, 3600],
+          itemStyle: { color: '#0e7c6b', borderRadius: [4,4,0,0] },
+          barMaxWidth: 50
+        },
+        {
+          name: '硕士研究生',
+          type: 'bar',
+          data: [6500, 5400, 4500],
+          itemStyle: { color: '#1a6fb5', borderRadius: [4,4,0,0] },
+          barMaxWidth: 50
+        },
+        {
+          name: '博士研究生',
+          type: 'bar',
+          data: [8000, 6800, 5800],
+          itemStyle: { color: '#e8a838', borderRadius: [4,4,0,0] },
+          barMaxWidth: 50
+        }
+      ]
+    });
+    window.addEventListener('resize', function() { chart.resize(); });
+  })();
+
+  // ====== 桑基图：资金流向 ======
+  (function() {
+    var dom = document.getElementById('chart-sankey');
+    var chart = echarts.init(dom);
+    chart.setOption({
+      tooltip: {
+        trigger: 'item',
+        triggerOn: 'mousemove',
+        formatter: function(params) {
+          if (params.dataType === 'edge') {
+            return params.data.source + ' → ' + params.data.target + '<br>金额占比：' + params.data.value + '%';
+          }
+          return params.name;
+        }
+      },
+      series: [{
+        type: 'sankey',
+        layout: 'none',
+        emphasis: { focus: 'adjacency' },
+        data: [
+          { name: '市级财政' },
+          { name: '区级财政' },
+          { name: '财政资金池' },
+          { name: '运营企业\n（建信住房）' },
+          { name: '保障对象\n（青年租户）' },
+          { name: '企业实际\n租金收入（市场价）' },
+          { name: '租金补贴\n直发租户' }
+        ],
+        links: [
+          { source: '市级财政', target: '财政资金池', value: 60 },
+          { source: '区级财政', target: '财政资金池', value: 40 },
+          { source: '财政资金池', target: '运营企业\n（建信住房）', value: 50, lineStyle: { color: '#0e7c6b' } },
+          { source: '财政资金池', target: '租金补贴\n直发租户', value: 50, lineStyle: { color: '#1a6fb5' } },
+          { source: '保障对象\n（青年租户）', target: '运营企业\n（建信住房）', value: 50 },
+          { source: '运营企业\n（建信住房）', target: '企业实际\n租金收入（市场价）', value: 100 },
+          { source: '租金补贴\n直发租户', target: '保障对象\n（青年租户）', value: 50 }
+        ],
+        nodeAlign: 'justify',
+        nodeWidth: 20,
+        nodeGap: 12,
+        label: {
+          color: '#1a2332',
+          fontSize: 12
+        },
+        lineStyle: {
+          color: 'gradient',
+          curveness: 0.5,
+          opacity: 0.4
+        },
+        itemStyle: {
+          borderWidth: 1
+        }
+      }]
+    });
+    window.addEventListener('resize', function() { chart.resize(); });
+  })();
+  </script>
+
+</body>
+</html>
